@@ -1,4 +1,4 @@
-# Elecventory: Amazon Laptop Sales Prediction
+# 💻 Elecventory: Amazon Laptop Sales Prediction
 
 A university data science final project. We cleaned a dataset of Amazon laptop listings,
 trained a machine learning model to predict how many units a laptop will sell, and wrapped
