@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Insights | Elecventory</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+        <!-- Navbar -->
+      <nav class="navbar">
+        <div class="nav-brand">Elecventory</div>
+        <div class="nav-links">
+          <a href="/ai-insights">AI Insights</a>
+          <a href="/profile">Profile</a>
+          <a href="/report" class="active">Report</a>
+        </div>
+      </nav>
+
+      <h1 class="title">AI Insights</h1>
+      <p class="subtitle">
+        Predict the number of units sold in the coming months for a laptop model on Amazon.
+      </p>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if prediction is not none %}
+        <div class="result">
+          The model forecasts that this item will achieve
+          <strong>{{ prediction }}</strong> units sold.
+        </div>
+      {% endif %}
+
+      <form class="form" action="/ai-insights" method="post">
+        <div class="grid-2">
+          <div class="field">
+            <label>Brand</label>
+            <input name="brand" type="text" required />
+          </div>
+          <div class="field">
+            <label>Model</label>
+            <input name="model" type="text" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Screen Size (Inches)</label>
+            <input name="screen_size_inches" type="number" step="0.1" required />
+          </div>
+          <div class="field">
+            <label>Color</label>
+            <input name="color" type="text" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Harddisk (GB)</label>
+            <input name="harddisk_gb" type="number" step="1" required />
+          </div>
+          <div class="field">
+            <label>RAM (GB)</label>
+            <input name="ram_gb" type="number" step="1" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>CPU (optional)</label>
+          <input name="cpu" type="text" />
+        </div>
+
+        <div class="field">
+          <label>OS</label>
+          <input name="os_name" type="text" required />
+        </div>
+
+        <div class="field">
+          <label>Special Features (optional)</label>
+          <input name="special_features" type="text" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Graphics</label>
+            <input name="graphics" type="text" required />
+          </div>
+          <div class="field">
+            <label>Graphics Coprocessor</label>
+            <input name="graphics_coprocessor" type="text" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>CPU Speed (GHz)</label>
+            <input name="cpu_speed_ghz" type="number" step="0.01" required />
+          </div>
+          <div class="field">
+            <label>Rating</label>
+            <input name="rating" type="number" step="0.1" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Price ($)</label>
+            <input name="price_dollar" type="number" step="0.01" required />
+          </div>
+          <div class="field">
+            <label>Available Stock</label>
+            <input name="available_stock" type="number" step="1" required />
+          </div>
+        </div>
+
+        <button class="btn-gradient" type="submit">Run Prediction</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">(@Elecventory, Inc.)</div>
+    <div class="footer-right">
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+</body>
+</html>

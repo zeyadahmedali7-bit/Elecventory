@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+catboost_info/
+venv/
+.venv/
+.env
+.DS_Store
+# Third-party reference project (credited in README, not ours to publish)
+Amazon-Laptop-Sales-Dashboard-main/
